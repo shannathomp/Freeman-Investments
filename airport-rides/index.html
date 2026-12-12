@@ -195,6 +195,8 @@
             onclick="freemanScrollToForm()">
       Get Your Fare &amp; Book
     </button>
+    <p style="margin:8px 0 4px;text-align:center;font-size:18px;font-weight:700">Book Now Pay Later</p>
+    <p style="margin:0 0 12px;text-align:center;font-size:13px">No card required to reserve. Pay securely before your ride begins.</p>
 
     <div class="payment-trust"><strong>🔒 Safe &amp; Secure Payments</strong><div class="payment-methods"><span>Apple Pay</span><span>Google Pay</span><span>Stripe</span></div>Pay securely through Stripe. On supported devices, use Apple Pay or Google Pay without manually entering card details.</div>
 
@@ -215,6 +217,104 @@
     </div>
   </div>
 </section>
+<div class="wrap">
+  <div class="card">
+  
+   <div id="tipSuccessMessage"
+     style="display:none; background:#eaf8ee; border:1px solid #28a745;
+            padding:16px; margin-bottom:20px; border-radius:10px;
+            text-align:center;">
+  <strong>Thank you for your tip! ❤️</strong><br>
+  Your payment was successful. We appreciate you choosing Freeman Airport Rides.
+</div>
+    <div id="ride-quote"></div>
+    <h2 style="font-size:21px;margin:0 0 6px">Get your airport ride price</h2>
+    <p class="sub">Enter your trip details to see your one-way fare.</p>
+
+    <label for="direction">Trip direction</label>
+    <select id="direction">
+      <option value="to">To ATL Airport</option>
+      <option value="from">From ATL Airport</option>
+    </select>
+
+    <label for="dropoff">Georgia Street Address</label>
+<div id="autocomplete-container"></div>
+<input id="dropoff" type="hidden" required>
+   <label for="city">City</label>
+<input id="city" type="text" placeholder="Select an address above" required readonly>
+
+<label for="zip">ZIP Code</label>
+<input id="zip" type="text" inputmode="numeric" maxlength="5" placeholder="" required readonly>
+
+    <label for="date">Date</label>
+    <input id="date" type="date">
+    <script>
+document.getElementById("date").addEventListener("change", function () {
+  if (this.value === "2026-11-15") {
+    alert("November 15 is unavailable for bookings. Please select another date.");
+    this.value = "";
+  }
+});
+</script>
+
+    <label for="time">Pickup time</label>
+    <input id="time" type="time" min="05:00" max="17:00" required aria-describedby="advanceBookingNotice advanceBookingError">
+    <p id="advanceBookingNotice" class="small">All rides must be booked at least 3 hours in advance. Pickup times are Eastern Time.</p>
+    <div id="advanceBookingError" class="error" role="alert"></div>
+
+    <label for="passengers">Passengers</label>
+    <select id="passengers">
+      <option>1</option><option>2</option><option>3</option>
+    </select>
+
+    <button id="quoteButton" type="button" class="primary" onclick="calculateQuote()">SEE MY AIRPORT RIDE PRICE</button>
+    <p class="small" style="text-align:center;margin:10px 0 0">No payment or contact information required to see your fare.</p>
+    <div id="error" class="error"></div>
+
+    <div id="quote" class="quote">
+      <div class="small">Your one-way airport ride fare</div>
+      <div class="price" id="price">$0.00</div>
+      <div class="summary" id="summary"></div>
+      <div id="contactStep" class="contact-step">
+        <h2 style="font-size:20px;margin:0 0 8px">Ready to reserve your ride?</h2>
+        <p class="small">Enter your contact details and choose how to pay.</p>
+        <label for="name">Full name</label>
+        <input id="name" autocomplete="name" placeholder="Your name">
+        <label for="phone">Phone</label>
+        <input id="phone" type="tel" autocomplete="tel" placeholder="(404) 555-1234">
+        <label for="email">Email</label>
+        <input id="email" type="email" autocomplete="email" placeholder="you@example.com">
+        <p class="notice"><strong>Safety recording notice:</strong> Audio and video may be recorded in the vehicle for rider and driver safety.</p>
+        <p class="small">Your driver's photo, vehicle color, and license plate number will be sent before pickup.</p>
+        <button id="payNowButton" type="button" class="primary" onclick="bookRide('now')">PAY NOW</button>
+        <button id="payLaterButton" type="button" class="secondary" style="border:1px solid #b39148;margin-top:10px" onclick="bookRide('later')">BOOK NOW, PAY AT PICKUP</button>
+        <p class="small">No card required to reserve with Pay at Pickup. Payment is due securely through Stripe before your ride begins.</p>
+        <div id="bookingResult" role="status" aria-live="polite" style="display:none;text-align:left;padding:14px;border:1px solid #ddd;border-radius:12px;margin-top:14px;overflow-wrap:anywhere"></div>
+<div class="payment-trust"><strong>🔒 Safe &amp; Secure Payments</strong><div class="payment-methods"><span>Apple Pay</span><span>Google Pay</span><span>Stripe</span></div>Pay securely through Stripe. On supported devices, use Apple Pay or Google Pay without manually entering card details.</div>
+      </div>
+      <button class="secondary" onclick="editRide()">EDIT TRIP</button>
+     <button class="secondary" onclick="startOver()">START OVER</button>
+      <p class="notice">Final booking is subject to availability and applicable transportation requirements.</p>
+    </div>
+    <section class="tip-section" aria-label="Driver tips">
+      <p class="small">Already rode with us? You can tip your driver separately.</p>
+      <button type="button" class="secondary" onclick="showTipOptions()">TIP YOUR DRIVER</button>
+      <div id="tipOptions" style="display:none;margin-top:12px">
+        <p><strong>Select a tip amount</strong></p>
+        <button type="button" onclick="selectTip(5)">$5</button>
+        <button type="button" onclick="selectTip(10)">$10</button>
+        <button type="button" onclick="selectTip(15)">$15</button>
+        <button type="button" onclick="selectTip(20)">$20</button>
+        <label for="customTip">Other amount ($)</label>
+        <input id="customTip" type="number" min="1" step="1" placeholder="Custom tip amount">
+        <button type="button" onclick="selectCustomTip()">CUSTOM TIP</button>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+
 <section class="driver-intro" aria-label="Meet your driver"><img src="data:image/jpeg;base64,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" alt="Shanna T., owner and driver"><div><h2>Meet Your Driver</h2><strong>Shanna T.</strong><p>Owner &amp; Operator · Freeman Airport Rides</p><p>Hi, I'm Shanna! I personally provide private airport transportation and aim to make every ride clean, comfortable and reliable. You can reserve without entering card information and pay securely when I arrive.</p></div></section>
 <section class="freeman-how-it-works" aria-label="How Booking Works">
   <h2>How Booking Works</h2>
@@ -334,103 +434,6 @@ function freemanScrollToForm() {
   });
 }
 </script>
-
-<div class="wrap">
-  <div class="card">
-  
-   <div id="tipSuccessMessage"
-     style="display:none; background:#eaf8ee; border:1px solid #28a745;
-            padding:16px; margin-bottom:20px; border-radius:10px;
-            text-align:center;">
-  <strong>Thank you for your tip! ❤️</strong><br>
-  Your payment was successful. We appreciate you choosing Freeman Airport Rides.
-</div>
-    <div id="ride-quote"></div>
-    <h2 style="font-size:21px;margin:0 0 6px">Get your airport ride price</h2>
-    <p class="sub">Enter your trip details to see your one-way fare.</p>
-
-    <label for="direction">Trip direction</label>
-    <select id="direction">
-      <option value="to">To ATL Airport</option>
-      <option value="from">From ATL Airport</option>
-    </select>
-
-    <label for="dropoff">Georgia Street Address</label>
-<div id="autocomplete-container"></div>
-<input id="dropoff" type="hidden" required>
-   <label for="city">City</label>
-<input id="city" type="text" placeholder="Select an address above" required readonly>
-
-<label for="zip">ZIP Code</label>
-<input id="zip" type="text" inputmode="numeric" maxlength="5" placeholder="" required readonly>
-
-    <label for="date">Date</label>
-    <input id="date" type="date">
-    <script>
-document.getElementById("date").addEventListener("change", function () {
-  if (this.value === "2026-11-15") {
-    alert("November 15 is unavailable for bookings. Please select another date.");
-    this.value = "";
-  }
-});
-</script>
-
-    <label for="time">Pickup time</label>
-    <input id="time" type="time" min="05:00" max="17:00" required aria-describedby="advanceBookingNotice advanceBookingError">
-    <p id="advanceBookingNotice" class="small">All rides must be booked at least 3 hours in advance. Pickup times are Eastern Time.</p>
-    <div id="advanceBookingError" class="error" role="alert"></div>
-
-    <label for="passengers">Passengers</label>
-    <select id="passengers">
-      <option>1</option><option>2</option><option>3</option>
-    </select>
-
-    <button id="quoteButton" type="button" class="primary" onclick="calculateQuote()">SEE MY AIRPORT RIDE PRICE</button>
-    <p class="small" style="text-align:center;margin:10px 0 0">No payment or contact information required to see your fare.</p>
-    <div id="error" class="error"></div>
-
-    <div id="quote" class="quote">
-      <div class="small">Your one-way airport ride fare</div>
-      <div class="price" id="price">$0.00</div>
-      <div class="summary" id="summary"></div>
-      <div id="contactStep" class="contact-step">
-        <h2 style="font-size:20px;margin:0 0 8px">Ready to reserve your ride?</h2>
-        <p class="small">Enter your contact details and choose how to pay.</p>
-        <label for="name">Full name</label>
-        <input id="name" autocomplete="name" placeholder="Your name">
-        <label for="phone">Phone</label>
-        <input id="phone" type="tel" autocomplete="tel" placeholder="(404) 555-1234">
-        <label for="email">Email</label>
-        <input id="email" type="email" autocomplete="email" placeholder="you@example.com">
-        <p class="notice"><strong>Safety recording notice:</strong> Audio and video may be recorded in the vehicle for rider and driver safety.</p>
-        <p class="small">Your driver's photo, vehicle color, and license plate number will be sent before pickup.</p>
-        <button id="payNowButton" type="button" class="primary" onclick="bookRide('now')">PAY NOW</button>
-        <button id="payLaterButton" type="button" class="secondary" style="border:1px solid #b39148;margin-top:10px" onclick="bookRide('later')">BOOK NOW, PAY AT PICKUP</button>
-        <p class="small">No card required to reserve with Pay at Pickup. Payment is due securely through Stripe before your ride begins.</p>
-        <div id="bookingResult" role="status" aria-live="polite" style="display:none;text-align:left;padding:14px;border:1px solid #ddd;border-radius:12px;margin-top:14px;overflow-wrap:anywhere"></div>
-<div class="payment-trust"><strong>🔒 Safe &amp; Secure Payments</strong><div class="payment-methods"><span>Apple Pay</span><span>Google Pay</span><span>Stripe</span></div>Pay securely through Stripe. On supported devices, use Apple Pay or Google Pay without manually entering card details.</div>
-      </div>
-      <button class="secondary" onclick="editRide()">EDIT TRIP</button>
-     <button class="secondary" onclick="startOver()">START OVER</button>
-      <p class="notice">Final booking is subject to availability and applicable transportation requirements.</p>
-    </div>
-    <section class="tip-section" aria-label="Driver tips">
-      <p class="small">Already rode with us? You can tip your driver separately.</p>
-      <button type="button" class="secondary" onclick="showTipOptions()">TIP YOUR DRIVER</button>
-      <div id="tipOptions" style="display:none;margin-top:12px">
-        <p><strong>Select a tip amount</strong></p>
-        <button type="button" onclick="selectTip(5)">$5</button>
-        <button type="button" onclick="selectTip(10)">$10</button>
-        <button type="button" onclick="selectTip(15)">$15</button>
-        <button type="button" onclick="selectTip(20)">$20</button>
-        <label for="customTip">Other amount ($)</label>
-        <input id="customTip" type="number" min="1" step="1" placeholder="Custom tip amount">
-        <button type="button" onclick="selectCustomTip()">CUSTOM TIP</button>
-      </div>
-    </section>
-
-  </div>
-</div>
 
 <script>
 const QUOTE_API =
